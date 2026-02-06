@@ -447,7 +447,11 @@
         if (id === 0) card.classList.add("hero");
       
         const panelKids = [ el("h2", {}, headline) ];
-        if (id !== 0 && body) panelKids.push(el("p", {}, body));
+        if (id !== 0 && body) {
+          const p = el("p", {}, null);
+          p.innerHTML = body;
+          panelKids.push(p);
+        }
       
         card.appendChild(el("div", { class: "panel" }, panelKids));
         stage.appendChild(card);
